@@ -1,21 +1,38 @@
-# SIVEMAS Project
+# SIVEMAS (Sistem Informasi Verifikasi Kerjasama Media Massa)
 
-<p align="center">
-<a href="https://laravel.com" target="_blank">
-<img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
-</a>
-</p>
+SIVEMAS adalah platform berbasis web yang dirancang untuk mengelola, memverifikasi, dan mendokumentasikan proses verifikasi faktual dokumen media massa (Online, Cetak, dan Elektronik) untuk kebutuhan kerjasama di lingkungan Pemerintah Provinsi/Kabupaten.
 
-## About Project
+## 🚀 Fitur Utama
 
-SIVEMAS adalah sistem berbasis web yang dibangun menggunakan framework Laravel.
+* **Dashboard Statistik**: Visualisasi data jumlah media yang terdaftar, sudah lengkap, dan belum lengkap.
+* **Verifikasi Berbasis Tab**: Pengelompokan media berdasarkan kategori (ONLINE, CETAK, ELEKTRONIK) untuk memudahkan navigasi.
+* **Keamanan Ketat (Access Control)**: 
+    * Hanya **Admin** yang memiliki akses penuh ke seluruh sistem.
+    * **Verifikator** hanya dapat mengakses dan mencetak laporan untuk media yang ditugaskan kepadanya.
+* **Export PDF Otomatis**: Menghasilkan Lembar Ceklist Verifikasi Faktual secara otomatis dengan standar format bidang Hubungan Media.
+* **Integrasi SweetAlert2**: Notifikasi modern untuk penanganan error akses dan konfirmasi tindakan.
 
-## About Laravel
+## 🛠️ Arsitektur Teknologi
 
-Laravel is a web application framework with expressive, elegant syntax.
+* **Framework**: Laravel 10/11
+* **Frontend**: Tailwind CSS
+* **PDF Engine**: [Laravel-DomPDF](https://github.com/barryvdh/laravel-dompdf) (Barryvdh)
+* **Database**: MySQL / PostgreSQL
+* **Icons**: FontAwesome 6
 
-- Simple fast routing
-- Powerful dependency injection
-- Eloquent ORM
-- Queue & Job Processing
-- Real-time broadcasting
+## 📂 Struktur Penting Laporan
+
+Proses pembuatan laporan dikelola oleh komponen berikut:
+
+1.  **Controller**: `app/Http/Controllers/ReportController.php`
+    * Mengatur logika proteksi verifikator.
+    * Menyediakan data dinamis untuk tanda tangan.
+2.  **View PDF**: `resources/views/laporan/media.blade.php`
+    * Template dokumen A4 dengan dukungan simbol khusus (checklist).
+3.  **View Index**: `resources/views/admin/verifikasi/index.blade.php`
+    * Antarmuka utama daftar media dengan tombol cetak yang diproteksi.
+
+## ⚙️ Instalasi
+1. Clone repositori ini:
+   ```bash
+   git clone [https://github.com/username/sivemas.git](https://github.com/username/sivemas.git)
