@@ -29,7 +29,7 @@ Sistem ini memastikan bahwa setiap media (Online, Cetak, maupun Elektronik) yang
 
 Sistem ini dibangun dengan teknologi modern untuk menjamin performa dan skalabilitas:
 
-* **Backend**: Laravel 10/11 (PHP 8.2+)
+* **Backend**: Laravel 12 (PHP 8.2+)
 * **Frontend Interactivity**: Tailwind CSS & Alpine.js
 * **Database**: MySQL (Relational Mapping untuk Media -> Dokumen -> Verifikator)
 * **Document Generator**: [Laravel-DomPDF](https://github.com/barryvdh/laravel-dompdf)
